@@ -3,17 +3,17 @@
   <h1>GlassNote</h1>
   <p><b>유리처럼 투명한 감성의 iOS 필기 & 메모 앱</b></p> 
 
----
 
 ## 📱 앱 소개
 
 **GlassNote**는 반투명 유리 질감(Glassmorphism) 디자인에 자유로운 손글씨 필기, 사진 편집, 글자 추출(OCR) 기능을 담은 iOS 메모 앱입니다.
 
----
 
 ## 📸 미리보기
 
----
+| 펜, 지우개, 사각형 | 사진, 구독 결제 |
+| :---: | :---: |
+| <video src="https://github.com/user-attachments/assets/d2518a06-d769-4c27-9a75-111a3c3bb8f9" width="250" controls></video> | <video src="https://github.com/user-attachments/assets/ac941db3-2559-4070-9ec7-50c00f9ff2ee" width="250" controls></video> |
 
 ## ✨ 주요 기능
 
@@ -24,7 +24,6 @@
 * **실행 취소 / 다시 실행:** 잘못 그린 획이나 작업을 언제든 되돌리기(Undo / Redo) 가능
 * **자동 저장:** 작성한 모든 필기와 메모는 기기 내부(CoreData)에 안전하게 저장
 
----
 
 ## 🛠 사용 기술
 
@@ -33,4 +32,3 @@
 * **데이터 저장:** CoreData
 * **기타 기능:** Vision (텍스트 인식), StoreKit (인앱 결제), Keychain (보안 저장)
 
----
