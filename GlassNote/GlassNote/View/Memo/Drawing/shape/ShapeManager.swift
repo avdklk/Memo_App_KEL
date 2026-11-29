@@ -11,7 +11,7 @@ import CoreData
 public class ShapeManager: ObservableObject {
     @Published var shapes: [Shape] = []
     @Published var isStart: Bool = true
-    @Published  var tool: DrawingTool?
+    @Published var tool: DrawingTool?
     @Published var canUndo: Bool = false
     @Published var canRedo: Bool = false
     
@@ -26,7 +26,7 @@ public class ShapeManager: ObservableObject {
     
     public lazy var undoRedoManager: UndoRedoManager = UndoRedoManager(shapeManager: self)
     public var size: CGSize = .zero
-    public var userSettings: UserSettings = UserSettings(
+    @Published public var userSettings: UserSettings = UserSettings(
         strokeColor: .blue,
         fillColor: .blue,
         strokeWidth: 8,

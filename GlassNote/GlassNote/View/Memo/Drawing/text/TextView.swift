@@ -8,13 +8,14 @@ import SwiftUI
 import UIKit
 
 struct TextView: UIViewRepresentable {
-    @Binding var text: String
-    @Binding var rect: CGRect
-    @Binding var isApplyText: Bool
-    @Binding var isShowTextView: Bool
+    var text: String
+//    @Binding var text: String
+//    @Binding var rect: CGRect
+//    @Binding var isApplyText: Bool
+//    @Binding var isShowTextView: Bool
     @Binding var textWidth: CGFloat
-    
-    var userSettings: UserSettings
+    let show: () -> Void
+    let apply: (String, CGRect) -> Void
     
     func makeUIView(context: Context) -> TextMoveView {
         let view = TextMoveView(delegate: context.coordinator)
@@ -38,13 +39,16 @@ struct TextView: UIViewRepresentable {
         }
         
         func editEnd(text: String, rect: CGRect) {
-            parent.isApplyText = true
-            parent.rect = rect
-            parent.text = text
+//            parent.isApplyText = true
+//            parent.rect = rect
+            
+            let newText = text.isEmpty ? parent.text : text
+            parent.apply(newText, rect)
         }
         
         func editCancel() {
-            parent.isShowTextView = false
+//            parent.isShowTextView = false
+            parent.show()
         }
     }
 }
