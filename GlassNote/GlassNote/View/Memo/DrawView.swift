@@ -36,8 +36,7 @@ struct DrawView: View {
                             drawingView
                             
                             if drawViewModel.showTextView && !drawViewModel.isScollable {
-                                
-                                TextView(text: drawViewModel.text, textWidth: drawViewModel.getFontSize(), show: drawViewModel.show ,apply: drawViewModel.applyText)
+                                TextView(shapeManager: shapeManager, drawViewModel: drawViewModel)
                             }
                         }.frame(height: drawViewModel.height)
                         
@@ -130,15 +129,13 @@ extension DrawView {
                 guard !drawViewModel.isScollable else {return}
                 shapeManager.drawEnd(point: value.location)
             })
-            .simultaneously(with:
-                                MagnificationGesture()
+            .simultaneously(with:MagnificationGesture()
                 .onChanged { value in
                     shapeManager.drawMagnification(scale: value)
                 }
                 .onEnded { value in
                     shapeManager.drawEnd(point: .zero)
-                }
-                           ), including: drawViewModel.isScollable ? .none: .all
+                }), including: drawViewModel.isScollable ? .none: .all
         )
     }
     
