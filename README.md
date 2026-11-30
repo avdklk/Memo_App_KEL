@@ -8,6 +8,8 @@
 
 **GlassNote**는 반투명 유리 질감(Glassmorphism) 디자인에 자유로운 손글씨 필기, 사진 편집, 글자 추출(OCR) 기능을 담은 iOS 메모 앱입니다.
 
+**💡 PencilKit 없이 구현한 드로잉 엔진**
+애플 기본 프레임워크인 `PencilKit`에 의존하지 않고, **SwiftUI `Canvas`와 `CoreGraphics`만으로 필기부터 도형·사진 변형까지 구현**했습니다. 이를 통해 기본 툴바의 제약을 벗어나 앱만의 유리 감성 UI와 자유로운 데이터 저장 구조를 완벽하게 커스텀했습니다.
 
 ## 📸 미리보기
 
@@ -32,3 +34,8 @@
 * **데이터 저장:** CoreData
 * **기타 기능:** Vision (텍스트 인식), StoreKit (인앱 결제), Keychain (보안 저장)
 
+
+## 📚 참고 오픈소스 (Credits)
+
+* **[Asana / Drawsana](https://github.com/Asana/Drawsana)** (MIT License)
+  * 커스텀 드로잉 엔진의 도형(`Shape`) 및 도구(`Tool`) 구조 설계와 부드러운 곡선 렌더링 방식을 참고하여 구현했습니다.
